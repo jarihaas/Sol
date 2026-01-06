@@ -1,7 +1,7 @@
 #ifndef     _IGN_WIN32_WINDOW_H
 #define     _IGN_WIN32_WINDOW_H
 
-#include    <windows.h>
+#include    "../Ign_Win32_Shared.h"
 #include    "../../Runtime/Error.h"
 
 typedef struct {
@@ -14,7 +14,7 @@ typedef struct {
 }   Ign_Window_Obj,
     *Ign_Window_Ptr;
 
-Ign_Runtime_Error_Obj
+IGN_API Ign_Runtime_Error_Obj
 Create_Window(  LPCWSTR             Title,
                 unsigned int        Width,
                 unsigned int        Height,
