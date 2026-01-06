@@ -3,18 +3,18 @@ workspace "Sol"
 
 project "Ignatius"
 	kind "SharedLib"
-	language "C"
+	language "C++"
 	architecture "x64"
 	location "build/Ignatius"
 	targetdir "bin/%{cfg.buildcfg}"
-    defines { "EXPORT_LIBRARY" }
-    includedirs { "Ignatius/inc/" }
+    defines { "IGNATIUS_EXPORTS" }
+    includedirs { "Ignatius/inc/", "Ignatius/vendor/" }
 
-	files { "Ignatius/src/**.h", "Ignatius/src/**.c" }
+	files { "Ignatius/src/**.hpp", "Ignatius/src/**.cpp" }
 
 project "Game"
 	kind "ConsoleApp"
-	language "C"
+	language "C++"
 	architecture "x64"
 	location "build/Game"
 	targetdir "bin/%{cfg.buildcfg}"
@@ -22,4 +22,4 @@ project "Game"
     libdirs { "./bin/Debug" }
     links { "Ignatius" }
 
-	files { "Game/src/**.h", "Game/src/**.c" }
+	files { "Game/src/**.hpp", "Game/src/**.cpp" }
