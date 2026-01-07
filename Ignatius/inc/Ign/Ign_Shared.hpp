@@ -7,6 +7,7 @@
 #include    <cstring>
 
 #include    <iostream>
+#include    <functional>
 #include    <vector>
 #include    <utility>
 #include    <algorithm>

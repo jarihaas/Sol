@@ -9,12 +9,14 @@ namespace Ign {
         class IGN_API
         Engine {
         protected:
-            Sys::Window *g_Window = nullptr;
-            Sys::Video  *g_Video  = nullptr;
+            Sys::Window           *g_Window = nullptr;
+            Sys::Video            *g_Video  = nullptr;
+            bool                  Running   = false;
         public:
-            Engine( std::wstring  Title,
-                    unsigned int  Width,
-                    unsigned int  Height);
+            Engine( std::wstring            Title,
+                    unsigned int            Width,
+                    unsigned int            Height,
+                    std::function<void()>   Function);
 
             ~Engine();
         };

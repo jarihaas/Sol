@@ -21,6 +21,6 @@ project "Game"
 	targetdir "bin/%{cfg.buildcfg}"
     includedirs { "./Ignatius/inc/" }
     libdirs { "./bin/Debug" }
-    links { "Ignatius" }
+    links { "gdi32", "OpenGL32", "Ignatius" }
 
 	files { "Game/src/**.hpp", "Game/src/**.cpp" }

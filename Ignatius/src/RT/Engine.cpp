@@ -1,52 +1,46 @@
-#include    <Ign/RT/Engine.hpp>
-#include    <Ign/Ign.hpp>
+#include <Ign/RT/Engine.hpp>
+#include <Ign/Ign.hpp>
 
-#ifdef      _WIN32
+#ifdef _WIN32
 
-namespace   Ign {
-    namespace   RT {
-        Engine::Engine( std::wstring  Title,
-                        unsigned int  Width,
-                        unsigned int  Height) {
-            try {
-                this->g_Window  = new Sys::Window(Title.c_str(), Width, Height);
-                bool running    = this->g_Window->Init();
+namespace Ign
+{
+    namespace RT
+    {
+        Engine::Engine( std::wstring          Title,
+                        unsigned int          Width,
+                        unsigned int          Height,
+                        std::function<void()> Function) {
+            try
+            {
+                this->g_Window = new Sys::Window(Title.c_str(), Width, Height);
+                this->Running = this->g_Window->Init();
 
                 this->g_Video = new Sys::Video(this->g_Window->Handle());
 
                 glViewport(0, 0, this->g_Window->Width(), this->g_Window->Height());
                 glClearColor(0.3f, 0.5f, 1.0f, 1);
-                
-                while(running) {
+
+                while(this->Running) {
                     MSG msg;
                     if (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE)) {
-
-                        if (msg.message == WM_QUIT) {
+                        if (msg.message == WM_QUIT)
+                        {
                             PostQuitMessage(0);
-                            running = false;
+                            this->Running = false;
                         }
-
                         TranslateMessage(&msg);
                         DispatchMessage(&msg);
                     } else {
-		                glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+                        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-                        glBegin(GL_TRIANGLES);
-                        glColor3f(1.0f, 0.0f, 0.0f);
-                        glVertex2i(0,  1);
-                        glColor3f(0.0f, 1.0f, 0.0f);
-                        glVertex2i(-1, -1);
-                        glColor3f(0.0f, 0.0f, 1.0f);
-                        glVertex2i(1, -1);
-                        glEnd();
-                        glFlush();
+                        /* Call User-Implemented Creation Function. */
+                        Function();
 
-                		SwapBuffers(this->g_Video->DC());
+                        SwapBuffers(this->g_Video->DC());
                     }
                 }
-            } catch(std::runtime_error s) {
-
-            }
+            } catch (std::runtime_error s) {}
         }
 
         Engine::~Engine() {
@@ -56,4 +50,4 @@ namespace   Ign {
     }
 }
 
-#endif  /*  _WIN32  */
+#endif /*  _WIN32  */
