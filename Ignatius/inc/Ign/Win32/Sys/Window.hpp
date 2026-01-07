@@ -8,10 +8,10 @@ namespace   Ign {
         class IGN_API
         Window {
         protected:
-            HWND    m_Window;
-            RECT    Size;
-            LPCWSTR Title;
-            bool    Is_Running;
+            LPCWSTR       Title;
+            HWND          m_Window;
+            unsigned int  m_Width;
+            unsigned int  m_Height;
         public:
             Window( LPCWSTR       Title,
                     unsigned int  Width,
@@ -19,12 +19,15 @@ namespace   Ign {
 
             bool
             Init();
-            
-            void
-            Kill()    { this->Is_Running = false; }
-            
-            bool
-            Running() { return this->Is_Running; }
+
+            constexpr unsigned int
+            Width() { return this->m_Width; }
+
+            constexpr unsigned int
+            Height() { return this->m_Height; }
+
+            constexpr HWND
+            Handle() { return this->m_Window; }
         };
     }
 }

@@ -10,10 +10,13 @@ namespace Ign {
         Engine {
         protected:
             Sys::Window *g_Window = nullptr;
+            Sys::Video  *g_Video  = nullptr;
         public:
-            Engine( LPCWSTR Title,
-                    int     Width,
-                    int     Height);
+            Engine( std::wstring  Title,
+                    unsigned int  Width,
+                    unsigned int  Height);
+
+            ~Engine();
         };
     }
 }

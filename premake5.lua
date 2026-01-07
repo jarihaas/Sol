@@ -9,6 +9,7 @@ project "Ignatius"
 	targetdir "bin/%{cfg.buildcfg}"
     defines { "IGNATIUS_EXPORTS" }
     includedirs { "Ignatius/inc/", "Ignatius/vendor/" }
+	links { "gdi32", "OpenGL32" }
 
 	files { "Ignatius/src/**.hpp", "Ignatius/src/**.cpp" }
 

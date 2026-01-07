@@ -3,6 +3,9 @@
 
 #define     WIN32_LEAN_AND_MEAN
 #include    <windows.h>
+#include    <gl/GL.h>
+
+
 #include    "../Ign_Shared.hpp"
 
 #ifdef      _WIN32

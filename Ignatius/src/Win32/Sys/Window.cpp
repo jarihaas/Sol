@@ -18,7 +18,9 @@ namespace Ign {
     namespace Sys {
         Window::Window(LPCWSTR Title,
                        unsigned int Width,
-                       unsigned int Height) : Title(Title) {
+                       unsigned int Height) : Title(Title),
+                                              m_Width(Width),
+                                              m_Height(Height) {
             /* Create a Window Class */
             WNDCLASSEXW wc;
 
@@ -30,10 +32,6 @@ namespace Ign {
             wc.hInstance        = GetModuleHandleW(NULL);
             wc.hCursor          = LoadCursorW(NULL, IDC_ARROW);
             wc.lpszClassName    = L"IgnatiusClass";
-
-            this->Is_Running    = false;    /* Set Running flag as false for now. */
-            this->Size.left     = Width;    /* Pass Width to RECT. */
-            this->Size.top      = Height;   /* Pass Height to RECT. */
 
             /* Try to Register it. */
             if (!RegisterClassExW(&wc))
@@ -48,7 +46,7 @@ namespace Ign {
                                             this->Title,
                                             WS_OVERLAPPEDWINDOW,
                                             CW_USEDEFAULT, CW_USEDEFAULT,
-                                            this->Size.left, this->Size.top,
+                                            this->m_Width, this->m_Height,
                                             NULL, NULL, GetModuleHandleW(NULL), NULL);
 
             /* Check if it was created correctly. */
@@ -56,8 +54,6 @@ namespace Ign {
                 throw std::runtime_error("Failed to create window!");
                 return false;
             }
-
-            this->Is_Running = true;    /* Set Running flag as true for now. */
 
             ShowWindow(this->m_Window, SW_SHOW);
             UpdateWindow(this->m_Window);
